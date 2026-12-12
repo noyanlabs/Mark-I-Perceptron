@@ -15,7 +15,7 @@ training_image_folder = Path(__file__).parent / "training_data"
 
 labeled_data = {}
 
-with open("training_data.json", "r", encoding="utf-8") as file:
+with open(Path(__file__).parent / "training_data.json", "r", encoding="utf-8") as file:
     data = json.load(file)
 
 i = 0
@@ -31,13 +31,14 @@ for d in data.keys():
 # Prepare labled testing data
 
 labeled_testing_data = {}
+testing_image_folder = Path(__file__).parent / "testing_data"
 
-with open("testing_data.json", "r", encoding="utf-8") as file:
+with open(Path(__file__).parent / "testing_data.json", "r", encoding="utf-8") as file:
     test_data = json.load(file)
 
 j = 0
 for t in test_data.keys():
-    img = Image.open(training_image_folder / t).convert("L")
+    img = Image.open(testing_image_folder / t).convert("L")
     img = img.resize((20, 20))
     img_array = np.array(img)
     binary_array = (img_array < 128).astype(int)
