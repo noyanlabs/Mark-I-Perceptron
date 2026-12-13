@@ -60,3 +60,10 @@ y =
 $$
 
 b = $-\theta$
+
+
+## So what is Mark I Perceptron?
+
+Mark I Perceptron was a physical machine designed by Frank Rosenblatt in 1957 and completed in 1958. This machine could learn from its own by seeing from the 20 x 20 grid of sensors and these sensors were connected to 512 Association units, and each association unit was connected with 8 response unit and for each connection there was a weight stored physically inside potentiometers. Below is an illustrated diagram of the same.
+
+![Mark I Perceptron](assets/Mark1Perceptron.png)
