@@ -1,19 +1,19 @@
 # Mark-I-Perceptron
-The repository contains a from-scratch, educational implementation of a binary perceptron, how its weights change during learning, and how a small perceptron can classify simple pixel patterns.
+This repository contains a from-scratch, educational implementation of a binary perceptron. It demonstrates how a perceptron's weights change during learning and how a small perceptron can classify simple pixel patterns.
 
-_**I have also trained the 512 x 8 Perceptron on 12 (20x20 px) images shown below**_
+_**I have also trained a 512 × 8 perceptron using 12 images (20 × 20 pixels each), as shown below.**_
 ![Training Dataset](assets/Training_data.png)
 
-_**Then I tested it on these 8 examples shown below, and it was able to classify all the examples correctly.**_
+_**I then tested it on the 8 examples shown below, and it successfully classified all of them correctly.**_
 ![Testing Dataset](assets/Testing_data.png)
 
 This is discussed in detail below.
 
-Let's start from scratch and build on those concepts.
+Let's start from scratch and gradually build on these concepts.
 
 ## What is a Neuron and a Perceptron?
 
-In **1953, Warren McCulloch and Walter Pitts** modeled the neuron using pure math and logic. They proposed that a neuron takes input from other neurons and when the sum of these inputs become greater than a threshold ($\theta$) then the neuron fires, else it doesn't. This could be mathematically modeled as:
+In **1943, Warren McCulloch and Walter Pitts** proposed a mathematical model of a neuron based on logic. They suggested that a neuron receives inputs from other neurons and fires when the sum of these inputs exceeds a certain threshold ($\theta$). Otherwise, it remains inactive. This can be mathematically represented as:
 
 $$
 y =
@@ -23,8 +23,8 @@ y =
 \end{cases}
 $$
 
-In **1949 Donal Hebbs** proposed that the repeated firing between two neurons increases the strength of connection between them. In simple words _**"Neurons that fire together, wire together".**_
-This could be mathematically modeled as:
+In **1949 Donal Hebb** proposed that repeated activation between neurons strengthens their connections. In simple terms, _**"Neurons that fire together, wire together".**_
+This idea can be mathematically represented as:
 
 $$
 \delta w = \eta x y
@@ -35,7 +35,7 @@ where,
 - $x$, $y$ = The activation of neuron x, y.
 - $\eta$ = The proportionality constant, also called learning rate.
 
-In **1957, Frank Rosenblatt** combined these two theories and proposed the **Mark I Perceptron**. A perceptron is a simple computational model for a binary decision. It receives input values, multiplies each one by a corresponding weight, adds the results and a bias, then applies a threshold.
+In **1957, Frank Rosenblatt** introduced the Perceptron, combining ideas from earlier neural models with a learning mechanism. A perceptron is a simple computational model for making binary decisions. It receives input values, multiplies each input by its corresponding weight, adds the results along with a bias, and then applies a threshold function.
 
 ![Neuron](assets/Neuron.png)
 
@@ -64,25 +64,48 @@ b = $-\theta$
 
 ## So what is Mark I Perceptron?
 
-Mark I Perceptron was a physical machine designed by Frank Rosenblatt in 1957 and completed in 1958. This machine could learn from its own by seeing from the 20 x 20 grid of sensors and these sensors were connected to 512 Association units, and each association unit was connected with 8 response unit and for each connection there was a weight stored physically inside motor driven potentiometers. Below is an illustrated diagram of the same.
+The Mark I Perceptron was a physical machine designed by Frank Rosenblatt in 1957 and completed in 1958. This machine could learn to recognize patterns using a 20 × 20 grid of sensors. These sensors were connected to 512 association units (A-units), and each association unit was connected to 8 response units (R-units). Each connection between an A-unit and an R-unit had a weight that was physically stored and adjusted using motor-driven potentiometers.
+
+Below is an illustrated diagram of the machine.
 
 ![Mark I Perceptron](assets/Mark1Perceptron.png)
 
-Now the weights of the potentiometers can be adjusted, but on the other side the connections between association units and the sensory inputs were fixed, because association unit just fired an associated pattern to a particular input to the sensors. So there were 512 A-units connected to 8 R-units, so there will be $512 \times 8 = 4096$ connection weights and each of the R-unit will have a threshold at which it fires, so there are 8 bias. So in total we can say that Mark I Perceptron had $4096 + 8 = 4104$ parameters in it.
+The weights of the potentiometers could be adjusted, but the connections between the sensory inputs and the association units were fixed. This is because each association unit was responsible for responding to a particular pattern of sensory input.
+
+Since there were 512 A-units connected to 8 R-units, the machine had:
+
+$$512 \times 8 = 4096$$
+
+connection weights.
+
+Additionally, each R-unit had its own threshold, giving us 8 more parameters (biases).
+
+Therefore, the Mark I Perceptron had a total of:
+
+$$4096 + 8 = 4104$$
+
+adjustable parameters.
 
 ## What could Mark I Perceptron do?
 
-It could classify linearly separable data. Like identifying cards marked on top, bottom, left and right, etc. I have discussed about Mark I Perceptron and also created a software version of it with explanation, step by step [here](mark_one_perceptron.ipynb), I have shown how Mark I Perceptron actually works, and on which data it work and where it fails inside this Jupyter Notebook.
+The Mark I Perceptron could classify linearly separable patterns. For example, it could identify cards with markings at the top, bottom, left, or right.
+
+I have discussed the Mark I Perceptron in detail and also created a software implementation to demonstrate how it works, what kind of data it can classify, and where it fails.
+
+You can explore the complete explanation and implementation in this [Jupyter Notebook](mark_one_perceptron.ipynb)
 
 ---
 
-Once you understand how Mark I Perceptron Works, then you can use the python code which is just slightly improved version of the 512 x 8 Perceptron. And I have shown an example of how to use the python code inside the [examples folder](examples/). There I have created a [python file](examples/basic_image_classification.py) for training the perceptron and testing it. The training example I mentioned above is available in the [examples folder](examples/).
-When I ran the training session the weights and bias were updated and finally converged in just 30 iterations on 12 images with just 9 mistakes. Below is the graph which gets rendered when visualization is turned on.
+Once you understand how Mark I Perceptron Works, then you can use the python package which is just slightly improved version of the 512 x 8 Perceptron. And I have shown an example of how to use the python code inside the [examples folder](examples/). There I have created a [python file](examples/basic_image_classification.py) for training the perceptron and testing it. The training example I mentioned at the begining is available in the [examples folder](examples/).
+
+When I ran the training session, the weights and biases were updated, and the perceptron converged in just 30 iterations, making only 9 mistakes across the 12 training images.
+
+Below is the graph generated when visualization is enabled.
 
 ![Graph](assets/graph.png)
 
 Steps to test this example on your computer:
-1. Run the following commands: (Python 3.9+ is compulsary as I have used `|` inside the `perceptron.py`) 
+1. Run the following commands: (Python 3.9 or later is required because I have used the `|` (dictionary union) inside the `perceptron.py`) 
 ```
 git clone https://github.com/noyanlabs/Mark-I-Perceptron/
 cd Mark-I-Perceptron
@@ -109,9 +132,9 @@ python3 examples/basic_image_classification.py
 
 If you want to test it on your training and testing data then:
 
-5. Open `Mark-I-Perceptron/examples/training_data`, `Mark-I-Perceptron/examples/testing_data`
-6. Add you own training & testing images.
-7. Update the `Mark-I-Perceptron/examples/training_data.json`, `Mark-I-Perceptron/examples/testing_data.json`, by labeling your image names with the desired output layer of 8 neurons.
+5. Open `Mark-I-Perceptron/examples/training_data`, `Mark-I-Perceptron/examples/testing_data` directories.
+6. Add your own training and testing images.
+7. Update the `Mark-I-Perceptron/examples/training_data.json`, `Mark-I-Perceptron/examples/testing_data.json`, by associating your image filenames with their desired output labels (the 8-neuron output layer).
 8. Run the command below to test it:
 ```
 python3 examples/basic_image_classification.py
@@ -119,23 +142,31 @@ python3 examples/basic_image_classification.py
 
 ## Understanding `src/perceptron.py`
 
-If you want to create your own implementation as in the examples folder then you need to understand how to use [perceptron.py](src/perceptron.py). In perceptron.py there is a function called `run()`.
-It takes 4 required inputs and two optional inputs. So the inputs are:
+If you want to build your own implementation using the examples provided in this repository, you first need to understand how to use [perceptron.py](src/perceptron.py). Inside perceptron.py, there is a function called `run()`.
+It takes four required arguments and two optional arguments:
 
-```python
-run(list of inputs, list of corresponding outputs, number of iterations to train on, learning rate, log= True(by default, it will print evaluation for each iteration), visualization= True(by default, it will render a graph of how the weights and bias change with iteration.))
-```
+- List of input samples
+- List of corresponding expected outputs
+- Number of training iterations
+- Learning rate
+- log=True (optional): Prints the evaluation results for each iteration.
+- visualization=True (optional): Generates a graph showing how the weights and biases change over the training iterations.
 
-This function outputs the parameters of the model. Then to test it on your data you can give these parameters to the function `fire_output_layer()` then it will give the output layer activations. This function takes the following inputs.
+The function returns the trained model parameters.
 
-```python
-fire_output_layer(input layer of your testing data, parameters after training)
-```
+To test the trained model on your own data, pass these parameters to the fire_output_layer() function, which returns the activations of the output layer.
 
-That's it, you can use all these to conduct different experiments on perceptron, and build mini projects on it, happy learning.
+The function takes two arguments:
+
+- Input layer containing your testing data.
+- Model parameters returned by run().
+
+That's it! You can now use these functions to experiment with perceptrons and build small projects of your own.
+
+Happy learning!
 
 ☺️ Thanks for visiting!!
+
 Yours Truly,
-Noyan,
-+91 8422878889,
-asjadnoyansyed@gmail.com
+
+Noyan
