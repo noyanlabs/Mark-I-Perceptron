@@ -40,6 +40,7 @@ In **1957, Frank Rosenblatt** combined these two theories and proposed the **Mar
 ![Neuron](assets/Neuron.png)
 
 So mathematically it is:
+
 $$
 y =
 \begin{cases}
