@@ -118,3 +118,24 @@ python3 examples/basic_image_classification.py
 ```
 
 ## Understanding `src/perceptron.py`
+
+If you want to create your own implementation as in the examples folder then you need to understand how to use [perceptron.py](src/perceptron.py). In perceptron.py there is a function called `run()`.
+It takes 4 required inputs and two optional inputs. So the inputs are:
+
+```python
+run(list of inputs, list of corresponding outputs, number of iterations to train on, learning rate, log= True(by default, it will print evaluation for each iteration), visualization= True(by default, it will render a graph of how the weights and bias change with iteration.))
+```
+
+This function outputs the parameters of the model. Then to test it on your data you can give these parameters to the function `fire_output_layer()` then it will give the output layer activations. This function takes the following inputs.
+
+```python
+fire_output_layer(input layer of your testing data, parameters after training)
+```
+
+That's it, you can use all these to conduct different experiments on perceptron, and build mini projects on it, happy learning.
+
+☺️ Thanks for visiting!!
+Yours Truly,
+Noyan,
++91 8422878889,
+asjadnoyansyed@gmail.com
