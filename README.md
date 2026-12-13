@@ -1,6 +1,5 @@
 # Mark-I-Perceptron
-An in-depth study of the Mark I Perceptron, exploring how firing patterns yield intelligence, its mathematical guarantee of finite convergence, and its limitation regarding the XOR problem. Includes a Python implementation.
+A from-scratch, educational implementation of a binary perceptron, with an eight-output configuration inspired by the response stage of Frank Rosenblatt's Mark I Perceptron. The repository explores how a threshold neuron makes predictions, how its weights change during learning, and how a small perceptron can classify simple pixel patterns.
 
-$$
-w_i \leftarrow w_i + \eta ( y - \hat{y} ) x_i
-$$
+## What is a Neuron?
+![Neuron](assets/Neuron.png)
