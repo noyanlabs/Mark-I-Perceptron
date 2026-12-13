@@ -102,7 +102,7 @@ When I ran the training session, the weights and biases were updated, and the pe
 
 Below is the graph generated when visualization is enabled.
 
-![Graph](assets/graph.png)
+![Graph](assets/Graph.png)
 
 Steps to test this example on your computer:
 1. Run the following commands: (Python 3.9 or later is required because I have used the `|` (dictionary union) inside the `perceptron.py`) 
