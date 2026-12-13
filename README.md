@@ -96,7 +96,7 @@ You can explore the complete explanation and implementation in this [Jupyter Not
 
 ---
 
-Once you understand how Mark I Perceptron Works, then you can use the python package which is just slightly improved version of the 512 x 8 Perceptron. And I have shown an example of how to use the python code inside the [examples folder](examples/). There I have created a [python file](examples/basic_image_classification.py) for training the perceptron and testing it. The training example I mentioned at the begining is available in the [examples folder](examples/).
+Once you understand how the Mark I Perceptron works, you can move on to using the [Python package](src/), which is a slightly improved version of the original 512 × 8 Perceptron. An example demonstrating how to use the package is provided in the [examples folder](examples/). Specifically, the [basic_image_classification.py](examples/basic_image_classification.py) file demonstrates how to train and test the Perceptron. The training example mentioned earlier is also available in the examples folder.
 
 When I ran the training session, the weights and biases were updated, and the perceptron converged in just 30 iterations, making only 9 mistakes across the 12 training images.
 
