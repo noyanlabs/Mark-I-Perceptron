@@ -68,7 +68,7 @@ Mark I Perceptron was a physical machine designed by Frank Rosenblatt in 1957 an
 
 ![Mark I Perceptron](assets/Mark1Perceptron.png)
 
-Now the weights of the potentiometers can be adjusted, but on the other side the connections between association units and the sensory inputs were fixed, because association unit just fired an associated pattern to a particular input to the sensors. So there were 512 A-units connected to 8 R-units, so there will be $512 \time 8 = 4096$ connection weights and each of the R-unit will have a threshold at which it fires, so there are 8 bias. So in total we can say that Mark I Perceptron had $4096 + 8 = 4104$ parameters in it.
+Now the weights of the potentiometers can be adjusted, but on the other side the connections between association units and the sensory inputs were fixed, because association unit just fired an associated pattern to a particular input to the sensors. So there were 512 A-units connected to 8 R-units, so there will be $512 \times 8 = 4096$ connection weights and each of the R-unit will have a threshold at which it fires, so there are 8 bias. So in total we can say that Mark I Perceptron had $4096 + 8 = 4104$ parameters in it.
 
 ## What could Mark I Perceptron do?
 
