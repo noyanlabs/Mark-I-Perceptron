@@ -65,7 +65,7 @@ def run(inputs, expected, iteration, learning_rate, log=True, visualization=True
         learn(s, parameters, learning_rate)
         plot_parameters.append(copy.deepcopy(parameters))
     print("=====================\n")
-    print(f"❌ Mistakes = {training_mistakes}")
+    print(f"❌ Mistakes During Training = {training_mistakes}\n\n")
 
     if visualization == True:
         visualize(plot_parameters, iteration)
